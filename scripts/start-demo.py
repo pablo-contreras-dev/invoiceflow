@@ -43,9 +43,9 @@ def main() -> int:
         return started.returncode
 
     endpoints = {
-        "API": "http://localhost:8000/health",
-        "n8n": "http://localhost:5678/healthz",
-        "Mailpit": "http://localhost:8025/api/v1/info",
+        "API": "http://127.0.0.1:8000/health",
+        "n8n": "http://127.0.0.1:5678/healthz",
+        "Mailpit": "http://127.0.0.1:8025/api/v1/info",
     }
     ready = {name: False for name in endpoints}
     deadline = time.monotonic() + 120
@@ -65,15 +65,15 @@ def main() -> int:
         print("Some services did not become ready in 120 seconds. Check `docker compose logs`.", file=sys.stderr)
         return 1
 
-    settings = get_json("http://localhost:5678/rest/settings")
+    settings = get_json("http://127.0.0.1:5678/rest/settings")
     if settings and settings.get("data", {}).get("userManagement", {}).get("showSetupOnFirstLoad"):
-        print("Create the local n8n owner account at http://localhost:5678.")
+        print("Create the local n8n owner account at http://127.0.0.1:5678.")
 
     print("\nInvoiceFlow services are ready:")
-    print("  Dashboard: http://localhost:8000/dashboard/")
-    print("  API docs:  http://localhost:8000/docs")
-    print("  n8n:       http://localhost:5678")
-    print("  Mailpit:   http://localhost:8025")
+    print("  Dashboard: http://127.0.0.1:8000/dashboard/")
+    print("  API docs:  http://127.0.0.1:8000/docs")
+    print("  n8n:       http://127.0.0.1:5678")
+    print("  Mailpit:   http://127.0.0.1:8025")
     print("\nFor local email capture, configure SMTP host `mailpit`, port `1025`, with authentication and TLS disabled.")
     return 0
 

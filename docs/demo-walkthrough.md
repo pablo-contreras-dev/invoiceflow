@@ -5,10 +5,10 @@ Esta guía recorre la recepción, validación y revisión manual de una factura 
 ## Preparación
 
 1. Desde PowerShell en la raíz del proyecto, inicia `python scripts/start-demo.py`. El script arranca Compose y espera a que la API, n8n y Mailpit respondan.
-2. Abre `http://localhost:5678` y crea el usuario propietario de n8n en el primer acceso. Si el workflow no aparece en tu instancia, importa `automation/invoiceflow-intake.json`.
+2. Abre `http://127.0.0.1:5678` y crea el usuario propietario de n8n en el primer acceso. Si el workflow no aparece en tu instancia, importa `automation/invoiceflow-intake.json`.
 3. En **Email review alert**, crea una credencial SMTP con host `mailpit`, puerto `1025`, y sin autenticación ni SSL/TLS. Puedes conservar las direcciones `.test`: Mailpit captura el mensaje localmente y no lo entrega a destinatarios reales.
-4. Publica el workflow en n8n y abre `http://localhost:8025` para consultar los avisos capturados.
-5. Abre el panel en `http://localhost:8000/dashboard/`.
+4. Publica el workflow en n8n y abre `http://127.0.0.1:8025` para consultar los avisos capturados.
+5. Abre el panel en `http://127.0.0.1:8000/dashboard/`.
 
 El caso validado no necesita SMTP. Los casos que requieren revisión envían un aviso a Mailpit. Esta configuración es solo para desarrollo local; no la uses como servidor de correo de producción.
 
@@ -22,7 +22,7 @@ En PowerShell, desde la raíz del repositorio:
 $validInvoice = Get-Content -Raw examples/invoice-valid.json
 $validKey = "demo-valid-001"
 $validResult = Invoke-RestMethod `
-  -Uri http://localhost:5678/webhook/invoiceflow/intake `
+  -Uri http://127.0.0.1:5678/webhook/invoiceflow/intake `
   -Method Post `
   -ContentType 'application/json' `
   -Headers @{ 'Idempotency-Key' = $validKey } `
@@ -45,7 +45,7 @@ Envía el ejemplo con diferencia en el total:
 ```powershell
 $reviewInvoice = Get-Content -Raw examples/invoice-needs-review.json
 $reviewResult = Invoke-RestMethod `
-  -Uri http://localhost:5678/webhook/invoiceflow/intake `
+  -Uri http://127.0.0.1:5678/webhook/invoiceflow/intake `
   -Method Post `
   -ContentType 'application/json' `
   -Headers @{ 'Idempotency-Key' = 'demo-review-001' } `
@@ -59,9 +59,9 @@ La misma operación está disponible en `POST /invoices/{id}/review`. Para revis
 
 ## 4. Consultar y exportar
 
-- Filtra pendientes: `GET http://localhost:8000/invoices?status=needs_review`.
-- Filtra rechazadas: `GET http://localhost:8000/invoices?status=rejected`.
-- Descarga el CSV: `http://localhost:8000/invoices/export.csv`.
+- Filtra pendientes: `GET http://127.0.0.1:8000/invoices?status=needs_review`.
+- Filtra rechazadas: `GET http://127.0.0.1:8000/invoices?status=rejected`.
+- Descarga el CSV: `http://127.0.0.1:8000/invoices/export.csv`.
 
 El CSV incluye el estado, el motivo de revisión, la decisión, la persona revisora y la nota.
 

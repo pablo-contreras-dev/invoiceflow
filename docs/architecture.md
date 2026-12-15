@@ -61,13 +61,13 @@ La exportación usa UTF-8 con BOM para compatibilidad práctica con Excel y ante
 
 El workflow exportado en `automation/invoiceflow-intake.json` recibe un POST, reenvía el objeto JSON a la API y divide el recorrido por el estado devuelto. Los errores HTTP se devuelven al emisor con su código y cuerpo. Los registros `validated` se responden directamente. Los `needs_review` activan un aviso por email antes de devolver el registro al emisor. La credencial SMTP y las direcciones de destinatario se configuran en la instancia n8n; no se incluyen secretos ni direcciones reales en el repositorio. El aviso reintenta tres veces; si finalmente falla, el registro persiste en la API aunque el webhook no complete la respuesta normal.
 
-En el Compose local, n8n llama a `http://api:8000` por la red privada de Docker. Desde el host, la API y n8n se consultan en `localhost`; sus puertos se enlazan a `127.0.0.1` y no quedan expuestos a otros equipos de la red local.
+En el Compose local, n8n llama a `http://api:8000` por la red privada de Docker. Desde el host, la API y n8n se consultan en `127.0.0.1`; sus puertos se enlazan a `127.0.0.1` y no quedan expuestos a otros equipos de la red local.
 
 El nodo HTTP reenvía el `Idempotency-Key` del emisor. Si no existe, genera `n8n-{executionId}` para que una repetición de la misma ejecución sea idempotente.
 
 ### SMTP local de demostración
 
-Compose incluye Mailpit para capturar los avisos del nodo SMTP sin entregarlos a destinatarios reales. En n8n, configura el host `mailpit`, el puerto `1025` y desactiva autenticación y SSL/TLS. La bandeja local se consulta en `http://localhost:8025`; sus puertos se publican solo en `127.0.0.1`. Esta configuración es para desarrollo local, no para producción.
+Compose incluye Mailpit para capturar los avisos del nodo SMTP sin entregarlos a destinatarios reales. En n8n, configura el host `mailpit`, el puerto `1025` y desactiva autenticación y SSL/TLS. La bandeja local se consulta en `http://127.0.0.1:8025`; sus puertos se publican solo en `127.0.0.1`. Esta configuración es para desarrollo local, no para producción.
 
 ## Siguiente hito
 
