@@ -47,6 +47,17 @@ En una ejecución local del recorrido directo por API, se observó lo siguiente:
 
 Este recorrido comprueba la API y no mide el tiempo del proceso manual ni valida el webhook de n8n.
 
+### Latencia local de API observada
+
+Una sesión local en Windows con Docker Desktop midió cinco peticiones por escenario mediante `python scripts/measure-api-demo.py`. Los tiempos son de ida y vuelta desde el cliente Python hasta la API por `127.0.0.1`; no representan el flujo completo de n8n ni una comparación con trabajo manual.
+
+| Escenario | Repeticiones | Mediana | Rango |
+|---|---:|---:|---:|
+| Crear factura válida | 5 | 57,91 ms | 29,79–137,52 ms |
+| Reintento idempotente | 5 | 17,19 ms | 13,96–78,99 ms |
+| Total inconsistente | 5 | 76,15 ms | 32,91–92,44 ms |
+| Posible duplicado | 5 | 32,44 ms | 23,96–37,74 ms |
+
 ### Métricas de tiempo
 
 Mide varias veces un lote fijo y explica qué incluye cada medición. No presentes estimaciones como resultados observados.

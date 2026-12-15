@@ -31,7 +31,7 @@ def post_invoice(base_url: str, payload: dict, key: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--api-url", default="http://localhost:8000", help="InvoiceFlow API base URL")
+    parser.add_argument("--api-url", default="http://127.0.0.1:8000", help="InvoiceFlow API base URL")
     args = parser.parse_args()
 
     run_id = uuid.uuid4().hex[:10].upper()
@@ -68,7 +68,7 @@ def main() -> int:
             "reasons": duplicate["reasons"],
             "duplicate_of_id": duplicate["duplicate_of_id"],
         },
-        "dashboard": "http://localhost:8000/dashboard/",
+        "dashboard": "http://127.0.0.1:8000/dashboard/",
     }
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
