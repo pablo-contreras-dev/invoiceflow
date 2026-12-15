@@ -67,7 +67,7 @@ El nodo HTTP reenvía el `Idempotency-Key` del emisor. Si no existe, genera `n8n
 
 ### SMTP local de demostración
 
-Compose incluye Mailpit para capturar los avisos del nodo SMTP sin entregarlos a destinatarios reales. En n8n, configura el host `mailpit`, el puerto `1025` y desactiva autenticación y SSL/TLS. La bandeja local se consulta en `http://127.0.0.1:8025`; sus puertos se publican solo en `127.0.0.1`. Esta configuración es para desarrollo local, no para producción.
+Compose incluye Mailpit para capturar los avisos del nodo SMTP sin entregarlos a destinatarios reales. En n8n, configura el host `mailpit`, el puerto `1025`, usuario y contraseña `demo`, y desactiva SSL/TLS. Mailpit acepta cualquier credencial solo para facilitar esta demo local; sus puertos se publican en `127.0.0.1`. La bandeja local se consulta en `http://127.0.0.1:8025`. Esta configuración es para desarrollo local, no para producción.
 
 ## Siguiente hito
 

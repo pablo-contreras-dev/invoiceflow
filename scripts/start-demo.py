@@ -74,7 +74,7 @@ def main() -> int:
     print("  API docs:  http://127.0.0.1:8000/docs")
     print("  n8n:       http://127.0.0.1:5678")
     print("  Mailpit:   http://127.0.0.1:8025")
-    print("\nFor local email capture, configure SMTP host `mailpit`, port `1025`, with authentication and TLS disabled.")
+    print("\nFor local email capture, configure SMTP host `mailpit`, port `1025`, user/password `demo`, and TLS disabled.")
     return 0
 
 
