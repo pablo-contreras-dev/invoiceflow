@@ -47,6 +47,10 @@ En una ejecución local del recorrido directo por API, se observó lo siguiente:
 
 Este recorrido comprueba la API y no mide el tiempo del proceso manual ni valida el webhook de n8n.
 
+### Webhook n8n observado
+
+En la instancia local, el webhook publicado procesó una factura válida como `validated` y otra con diferencia de total como `needs_review`. Repetir el caso de revisión con la misma clave idempotente devolvió el mismo registro con `replayed: true`; n8n envió el aviso y Mailpit capturó un mensaje con asunto `InvoiceFlow: invoice requires review`. El correo quedó en la bandeja local y no se entregó a destinatarios reales.
+
 ### Latencia local de API observada
 
 Una sesión local en Windows con Docker Desktop midió cinco peticiones por escenario mediante `python scripts/measure-api-demo.py`. Los tiempos son de ida y vuelta desde el cliente Python hasta la API por `127.0.0.1`; no representan el flujo completo de n8n ni una comparación con trabajo manual.
