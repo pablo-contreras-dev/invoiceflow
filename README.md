@@ -69,6 +69,8 @@ python scripts/start-demo.py
 
 El panel de revisión queda disponible en `http://localhost:8000/dashboard/`; la API y su documentación interactiva están en `http://localhost:8000/docs`, el estado de API y base de datos en `/health` y n8n en `http://localhost:5678`. El panel permite filtrar y paginar facturas, ver incidencias y exportar resultados para Excel. El contenedor de la API aplica las migraciones de Alembic antes de arrancar. En el primer acceso, n8n solicita crear el usuario propietario. Para detener los contenedores, usa `docker compose down`.
 
+Para cargar un recorrido de demostración en la API sin configurar n8n, ejecuta `python scripts/run-api-demo.py`. Usa proveedores y facturas ficticios, crea identificadores nuevos en cada ejecución y muestra un caso válido, un reintento idempotente, una diferencia de total y un posible duplicado.
+
 Para ejecutar la API sin Docker, instala `requirements.txt` en un entorno virtual, aplica `alembic -c backend/alembic.ini upgrade head` y arranca `uvicorn backend.app.main:app --reload`. En este modo usa SQLite local por defecto. Para PostgreSQL, configura `DATABASE_URL` según `.env.example` antes de aplicar la migración.
 
 Prueba manualmente enviando el contenido de cualquiera de los JSON de `examples/` mediante `POST /invoices`. El primer ejemplo debe quedar `validated`; el segundo `needs_review` con motivo `total_mismatch`. Si se envía dos veces la misma factura, el segundo intento se conserva y queda enlazado al primer registro con motivo `possible_duplicate`.
