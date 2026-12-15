@@ -73,6 +73,10 @@ Para cargar un recorrido de demostración en la API sin configurar n8n, ejecuta 
 
 Para medir la latencia local de esos escenarios, ejecuta `python scripts/measure-api-demo.py`. El script realiza cinco repeticiones por escenario por defecto e informa mediana y rango; mide el trayecto del cliente hasta la API y no incluye n8n, correo ni procesamiento manual.
 
+## Integración continua
+
+GitHub Actions ejecuta `.github/workflows/ci.yml` en cada push a `main` y en cada pull request hacia `main`. Valida la sintaxis de Compose y de los scripts Python, y construye la imagen de la API.
+
 Para ejecutar la API sin Docker, instala `requirements.txt` en un entorno virtual, aplica `alembic -c backend/alembic.ini upgrade head` y arranca `uvicorn backend.app.main:app --reload`. En este modo usa SQLite local por defecto. Para PostgreSQL, configura `DATABASE_URL` según `.env.example` antes de aplicar la migración.
 
 Prueba manualmente enviando el contenido de cualquiera de los JSON de `examples/` mediante `POST /invoices`. El primer ejemplo debe quedar `validated`; el segundo `needs_review` con motivo `total_mismatch`. Si se envía dos veces la misma factura, el segundo intento se conserva y queda enlazado al primer registro con motivo `possible_duplicate`.
