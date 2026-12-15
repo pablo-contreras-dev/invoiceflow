@@ -61,7 +61,7 @@ La exportación usa UTF-8 con BOM para compatibilidad práctica con Excel y ante
 
 El workflow exportado en `automation/invoiceflow-intake.json` recibe un POST, reenvía el objeto JSON a la API y divide el recorrido por el estado devuelto. Los errores HTTP se devuelven al emisor con su código y cuerpo. Los registros `validated` se responden directamente. Los `needs_review` activan un aviso por email antes de devolver el registro al emisor. La credencial SMTP y las direcciones de destinatario se configuran en la instancia n8n; no se incluyen secretos ni direcciones reales en el repositorio. El aviso reintenta tres veces; si finalmente falla, el registro persiste en la API aunque el webhook no complete la respuesta normal.
 
-En el Compose local, n8n llama a `http://api:8000` por la red privada de Docker. Desde el host, se usa `http://localhost:5678`.
+En el Compose local, n8n llama a `http://api:8000` por la red privada de Docker. Desde el host, la API y n8n se consultan en `localhost`; sus puertos se enlazan a `127.0.0.1` y no quedan expuestos a otros equipos de la red local.
 
 El nodo HTTP reenvía el `Idempotency-Key` del emisor. Si no existe, genera `n8n-{executionId}` para que una repetición de la misma ejecución sea idempotente.
 
