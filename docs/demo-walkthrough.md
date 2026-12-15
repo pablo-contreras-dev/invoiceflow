@@ -12,6 +12,8 @@ Esta guía recorre la recepción, validación y revisión manual de una factura 
 
 El caso validado no necesita SMTP. Los casos que requieren revisión envían un aviso a Mailpit. Esta configuración es solo para desarrollo local; no la uses como servidor de correo de producción.
 
+Si todavía no has configurado n8n, ejecuta `python scripts/run-api-demo.py` para crear registros ficticios directamente mediante la API y recorrer la validación en el panel. El script usa claves idempotentes e identificadores nuevos en cada ejecución.
+
 ## 1. Recibir una factura válida
 
 En PowerShell, desde la raíz del repositorio:
