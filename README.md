@@ -61,10 +61,10 @@ La lectura automática de PDF/OCR y cualquier integración externa se dejan para
 
 ## Ejecución local
 
-Con Docker instalado, desde la raíz del proyecto:
+Con Docker Compose y Python instalados, desde la raíz del proyecto:
 
-```bash
-docker compose up --build
+```powershell
+python scripts/start-demo.py
 ```
 
 El panel de revisión queda disponible en `http://localhost:8000/dashboard/`; la API y su documentación interactiva están en `http://localhost:8000/docs`, el estado de API y base de datos en `/health` y n8n en `http://localhost:5678`. El panel permite filtrar y paginar facturas, ver incidencias y exportar resultados para Excel. El contenedor de la API aplica las migraciones de Alembic antes de arrancar. En el primer acceso, n8n solicita crear el usuario propietario. Para detener los contenedores, usa `docker compose down`.
@@ -79,11 +79,11 @@ Prueba manualmente enviando el contenido de cualquiera de los JSON de `examples/
 
 1. En n8n, importa `automation/invoiceflow-intake.json`.
 2. En el nodo **Email review alert**, configura SMTP con host `mailpit`, puerto `1025`, sin autenticación ni SSL/TLS. Mailpit captura los mensajes localmente; consulta `http://localhost:8025`.
-3. Activa el workflow. Envía un `POST` JSON a `http://localhost:5678/webhook/invoiceflow/intake`. El mensaje se captura localmente y no se entrega a destinatarios reales.
+3. Publica el workflow en n8n. Envía un `POST` JSON a `http://localhost:5678/webhook/invoiceflow/intake`. El mensaje se captura localmente y no se entrega a destinatarios reales.
 
 El workflow llama a la API por la red interna de Docker (`http://api:8000`), responde con el registro creado y, si requiere revisión, envía un correo. Los errores HTTP de la API se devuelven al emisor con su código y cuerpo; el correo reintenta hasta tres veces ante fallos. El registro de la factura ya se habrá guardado antes del envío de correo. El workflow se importa inactivo y sin credenciales. `N8N_SECURE_COOKIE=false` en Compose permite el acceso local por HTTP; es una configuración solo para desarrollo local, no para publicar el servicio en Internet.
 
-Ejemplo para probar desde PowerShell una vez activado el workflow:
+Ejemplo para probar desde PowerShell una vez publicado el workflow:
 
 ```powershell
 Invoke-RestMethod -Uri http://localhost:5678/webhook/invoiceflow/intake -Method Post -ContentType 'application/json' -InFile examples/invoice-valid.json
