@@ -6,7 +6,7 @@ Esta guía recorre la recepción, validación y revisión manual de una factura 
 
 1. Desde PowerShell en la raíz del proyecto, inicia `python scripts/start-demo.py`. El script arranca Compose y espera a que la API, n8n y Mailpit respondan.
 2. Abre `http://127.0.0.1:5678` y crea el usuario propietario de n8n en el primer acceso. Si el workflow no aparece en tu instancia, importa `automation/invoiceflow-intake.json`.
-3. En **Email review alert**, crea una credencial SMTP con host `mailpit`, puerto `1025`, y sin autenticación ni SSL/TLS. Puedes conservar las direcciones `.test`: Mailpit captura el mensaje localmente y no lo entrega a destinatarios reales.
+3. En **Email review alert**, crea una credencial SMTP con host `mailpit`, puerto `1025`, usuario `demo`, contraseña `demo` y SSL/TLS desactivado. Puedes conservar las direcciones `.test`: Mailpit captura el mensaje localmente y no lo entrega a destinatarios reales.
 4. Publica el workflow en n8n y abre `http://127.0.0.1:8025` para consultar los avisos capturados.
 5. Abre el panel en `http://127.0.0.1:8000/dashboard/`.
 
