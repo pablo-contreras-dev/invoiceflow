@@ -36,12 +36,24 @@ Python, FastAPI, SQLAlchemy, PostgreSQL, Alembic, n8n, Mailpit, Docker Compose, 
 
 ## Resultados
 
-Completa esta sección después de ejecutar la demo. Mide varias veces un conjunto fijo de facturas y explica qué incluye cada medición. No presentes estimaciones como resultados observados.
+### Comportamiento funcional observado
+
+En una ejecución local del recorrido directo por API, se observó lo siguiente:
+
+- Una factura válida quedó en estado `validated`.
+- Repetir la misma petición con la misma clave idempotente devolvió el mismo registro y `replayed: true`.
+- Una factura cuyo total no coincide con neto más impuestos quedó en `needs_review` con `total_mismatch`.
+- Reenviar una factura existente con una clave nueva quedó en `needs_review` con `possible_duplicate` y referencia al registro original.
+
+Este recorrido comprueba la API y no mide el tiempo del proceso manual ni valida el webhook de n8n.
+
+### Métricas de tiempo
+
+Mide varias veces un lote fijo y explica qué incluye cada medición. No presentes estimaciones como resultados observados.
 
 | Medición | Manual | InvoiceFlow | Resultado observado |
 |---|---:|---:|---:|
 | Tiempo de procesamiento del mismo lote (segundos) | Pendiente de medir | Pendiente de medir | Pendiente de medir |
-| Incidencias detectadas en un lote con casos conocidos | Pendiente de medir | Pendiente de medir | Pendiente de medir |
 
 Para calcular el ahorro de tiempo: `(tiempo manual - tiempo InvoiceFlow) / tiempo manual × 100`.
 
