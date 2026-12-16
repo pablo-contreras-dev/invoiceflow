@@ -108,7 +108,7 @@
         "toEmail": "review@example.test",
         "subject": "InvoiceFlow: invoice requires review",
         "emailFormat": "text",
-        "text": "InvoiceFlow recorded invoice ID {{ $('Validate and store invoice').item.json.body.id }} for manual review. Reason(s): {{ $('Validate and store invoice').item.json.body.reasons.join(', ') }}. Open the InvoiceFlow review queue to inspect it.",
+        "text": "={{ 'InvoiceFlow recorded invoice ID ' + $('Validate and store invoice').item.json.body.id + ' for manual review. Reason(s): ' + $('Validate and store invoice').item.json.body.reasons.join(', ') + '. Open the InvoiceFlow review queue to inspect it.' }}",
         "options": {}
       },
       "id": "1e236ed2-03fc-47c8-acbe-6b3e8f068de1",
